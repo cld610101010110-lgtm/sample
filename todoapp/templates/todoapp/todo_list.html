@@ -1,0 +1,48 @@
+{% extends 'todoapp/base.html' %}
+
+{% block title %}My Todos - Todo App{% endblock %}
+{% block heading %}My Todos{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'todo_create' %}" class="btn">+ Add New Todo</a>
+</div>
+
+{% if todos %}
+    <div style="display: grid; gap: 15px;">
+        {% for todo in todos %}
+        <div style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; background: {% if todo.completed %}#f8f9fa{% else %}white{% endif %}; transition: all 0.3s;">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+                <div style="flex: 1;">
+                    <h3 style="margin-bottom: 10px; color: {% if todo.completed %}#6c757d{% else %}#333{% endif %}; {% if todo.completed %}text-decoration: line-through;{% endif %}">
+                        {{ todo.title }}
+                    </h3>
+                    {% if todo.description %}
+                        <p style="color: #666; margin-bottom: 10px; {% if todo.completed %}text-decoration: line-through;{% endif %}">
+                            {{ todo.description }}
+                        </p>
+                    {% endif %}
+                    <p style="font-size: 12px; color: #999;">
+                        Created: {{ todo.created_at|date:"M d, Y H:i" }}
+                    </p>
+                </div>
+                <div style="display: flex; gap: 10px; margin-left: 20px;">
+                    <a href="{% url 'todo_toggle' todo.pk %}" class="btn {% if todo.completed %}btn-secondary{% endif %}" style="white-space: nowrap;">
+                        {% if todo.completed %}Undo{% else %}Complete{% endif %}
+                    </a>
+                    <form method="post" action="{% url 'todo_delete' todo.pk %}" style="margin: 0;" onsubmit="return confirm('Are you sure you want to delete this todo?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div style="text-align: center; padding: 60px 20px; color: #999;">
+        <p style="font-size: 18px; margin-bottom: 20px;">No todos yet!</p>
+        <a href="{% url 'todo_create' %}" class="btn">Create your first todo</a>
+    </div>
+{% endif %}
+{% endblock %}

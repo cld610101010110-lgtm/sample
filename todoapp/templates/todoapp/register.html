@@ -1,0 +1,17 @@
+{% extends 'todoapp/base.html' %}
+
+{% block title %}Register - Todo App{% endblock %}
+{% block heading %}Register{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 0 auto;">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Register</button>
+    </form>
+    <p style="text-align: center; margin-top: 20px; color: #666;">
+        Already have an account? <a href="{% url 'login' %}" style="color: #667eea;">Login here</a>
+    </p>
+</div>
+{% endblock %}
